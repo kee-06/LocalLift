@@ -14,7 +14,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
+  async function handleLogin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setMessage("");
@@ -34,85 +34,165 @@ export default function LoginPage() {
 
       router.push("/dashboard");
       router.refresh();
-    } catch (err) {
-      setMessage(
-        err instanceof Error ? err.message : "Unable to log in. Try again."
-      );
+    } catch {
+      setMessage("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f7f8f5] p-5 text-gray-900">
-      <form
-        onSubmit={handleLogin}
-        className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-lg"
-      >
-        <Link href="/" className="text-2xl font-bold text-gray-900">
-          Local<span className="text-green-700">Lift.</span>
+    <main className="grid min-h-screen bg-[#f4efe5] lg:grid-cols-[1fr_1fr]">
+      {/* Brand panel */}
+      <section className="relative hidden overflow-hidden bg-[#102d25] p-12 text-[#f4efe5] lg:flex lg:flex-col lg:justify-between">
+        <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full border border-white/10" />
+        <div className="absolute -right-12 -top-12 h-64 w-64 rounded-full border border-white/10" />
+        <div className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#b87548]/10 blur-3xl" />
+
+        <Link href="/shop" className="relative z-10 text-2xl font-bold">
+          Local<span className="text-[#d69a6c]">Lift.</span>
         </Link>
 
-        <h1 className="mt-8 text-3xl font-bold text-gray-900">
-          Welcome back
-        </h1>
+        <div className="relative z-10 max-w-lg">
+          <span className="mb-5 block text-xs font-bold uppercase tracking-[0.25em] text-[#d69a6c]">
+            The local marketplace
+          </span>
 
-        <p className="mt-2 text-sm text-gray-500">
-          Login to manage your business.
-        </p>
+          <h1 className="text-5xl font-semibold leading-[1.15] tracking-tight text-[#f4efe5]">
+            Great things
+            <br />
+            happen <span className="text-[#d69a6c]">locally.</span>
+          </h1>
 
-        <label className="mt-7 block text-sm font-semibold text-gray-800">
-          Email
-        </label>
-        <input
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-          placeholder="you@example.com"
-        />
-
-        <label className="mt-5 block text-sm font-semibold text-gray-800">
-          Password
-        </label>
-        <input
-          type="password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-          placeholder="Your password"
-        />
-
-        {message && (
-          <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-600">
-            {message}
+          <p className="mt-6 max-w-md text-base leading-8 text-[#c0cec3]">
+            Discover neighbourhood businesses, support independent sellers,
+            and bring your local community closer.
           </p>
-        )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-7 w-full rounded-xl bg-green-800 py-3 font-semibold text-white transition hover:bg-green-900 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {loading ? "Logging in..." : "Login"}
-        </button>
+          <div className="mt-10 flex items-center gap-3">
+            <div className="h-px w-12 bg-[#b87548]" />
+            <span className="text-xs uppercase tracking-[0.2em] text-[#a6b8ac]">
+              Discover · Connect · Support
+            </span>
+          </div>
+        </div>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
-          New to LocalLift?{" "}
-          <Link href="/signup" className="font-semibold text-green-800 hover:underline">
-            Create account
-          </Link>
+        <p className="relative z-10 text-xs text-[#91a599]">
+          LocalLift — Made for local communities.
         </p>
+      </section>
 
-        <Link
-          href="/shop"
-          className="mt-5 block text-center text-sm text-gray-500 hover:text-green-800"
-        >
-          ← Back to marketplace
-        </Link>
-      </form>
+      {/* Login form */}
+      <section className="flex min-h-screen items-center justify-center px-5 py-12 sm:px-10">
+        <div className="w-full max-w-md">
+          <Link
+            href="/shop"
+            className="mb-12 inline-flex items-center gap-2 text-sm font-medium text-[#777c75] transition hover:text-[#173d32] lg:hidden"
+          >
+            <span>←</span> Back to marketplace
+          </Link>
+
+          <div className="mb-9">
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#b87548]">
+              Welcome back
+            </span>
+
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-[#173d32]">
+              Sign in.
+            </h2>
+
+            <p className="mt-3 text-sm leading-6 text-[#777c75]">
+              Sign in to manage your business and explore your local
+              marketplace.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-5">
+            <div>
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm font-semibold text-[#242925]"
+              >
+                Email address
+              </label>
+
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full rounded-xl border border-[#ded6c9] bg-[#fffdf9] px-4 py-3.5 text-sm text-[#242925] outline-none transition placeholder:text-[#aaa69d] focus:border-[#b87548] focus:ring-4 focus:ring-[#b87548]/10"
+              />
+            </div>
+
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <label
+                  htmlFor="password"
+                  className="text-sm font-semibold text-[#242925]"
+                >
+                  Password
+                </label>
+              </div>
+
+              <input
+                id="password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="w-full rounded-xl border border-[#ded6c9] bg-[#fffdf9] px-4 py-3.5 text-sm text-[#242925] outline-none transition placeholder:text-[#aaa69d] focus:border-[#b87548] focus:ring-4 focus:ring-[#b87548]/10"
+              />
+            </div>
+
+            {message && (
+              <div
+                role="alert"
+                className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              >
+                {message}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex w-full items-center justify-center rounded-xl bg-[#173d32] px-5 py-4 text-sm font-semibold text-white shadow-lg shadow-[#173d32]/10 transition hover:-translate-y-0.5 hover:bg-[#102d25] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {loading ? "Signing in..." : "Sign in to LocalLift"}
+              {!loading && <span className="ml-2">→</span>}
+            </button>
+          </form>
+
+          <div className="my-8 flex items-center gap-4">
+            <div className="h-px flex-1 bg-[#e8e0d4]" />
+            <span className="text-xs text-[#99958c]">NEW TO LOCALLIFT?</span>
+            <div className="h-px flex-1 bg-[#e8e0d4]" />
+          </div>
+
+          <p className="text-center text-sm text-[#777c75]">
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/signup"
+              className="font-bold text-[#173d32] underline decoration-[#b87548] underline-offset-4 hover:text-[#b87548]"
+            >
+              Create one
+            </Link>
+          </p>
+
+          <Link
+            href="/shop"
+            className="mt-8 block text-center text-sm text-[#777c75] transition hover:text-[#173d32]"
+          >
+            ← Back to marketplace
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

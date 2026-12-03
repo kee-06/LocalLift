@@ -1,8 +1,30 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   LOCALLIFT — MIDNIGHT MARKET
+   Global Design System
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f4efe5;
+  --foreground: #242925;
+
+  --forest: #173d32;
+  --forest-dark: #102d25;
+  --forest-light: #285744;
+
+  --copper: #b87548;
+  --copper-light: #d69a6c;
+
+  --ivory: #f4efe5;
+  --white: #fffdf9;
+  --sage: #d9e3d9;
+
+  --muted: #777c75;
+  --border: #e8e0d4;
+
+  --danger: #a34f40;
 }
 
 @theme inline {
@@ -12,15 +34,325 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   BASE
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  background: var(--ivory);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--sage);
+  color: var(--forest-dark);
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--forest-dark);
+  letter-spacing: -0.5px;
+}
+
+p {
+  line-height: 1.65;
+}
+
+/* =========================================
+   FORMS
+========================================= */
+
+input,
+select,
+textarea {
+  accent-color: var(--forest);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--copper);
+  box-shadow: 0 0 0 3px rgba(184, 117, 72, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aaa69d;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* =========================================
+   SHARED TRANSITIONS
+========================================= */
+
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* =========================================
+   MIDNIGHT MARKET UTILITIES
+========================================= */
+
+.mm-page {
+  min-height: 100vh;
+  background: var(--ivory);
+  color: var(--foreground);
+}
+
+.mm-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(54, 43, 29, 0.045);
+}
+
+.mm-primary {
+  background: var(--forest);
+  color: white;
+  border-radius: 12px;
+}
+
+.mm-primary:hover {
+  background: var(--forest-dark);
+  transform: translateY(-1px);
+}
+
+.mm-secondary {
+  background: var(--sage);
+  color: var(--forest-dark);
+  border-radius: 12px;
+}
+
+.mm-accent {
+  color: var(--copper);
+}
+
+.mm-muted {
+  color: var(--muted);
+}
+
+.mm-eyebrow {
+  color: var(--copper);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   DASHBOARD FOUNDATION
+========================================= */
+
+.locallift-dashboard {
+  min-height: 100vh;
+  background: var(--ivory);
+  color: var(--foreground);
+}
+
+.locallift-dashboard aside {
+  background: var(--forest-dark);
+  color: var(--ivory);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.locallift-dashboard aside > a {
+  color: white;
+}
+
+.locallift-dashboard aside > a span {
+  color: var(--copper-light);
+}
+
+.locallift-dashboard aside > p {
+  color: #a6b8ac;
+}
+
+.locallift-dashboard aside > button {
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.locallift-dashboard aside > button:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.locallift-dashboard main {
+  min-width: 0;
+  background: var(--ivory);
+}
+
+.locallift-dashboard main header {
+  border-color: var(--border);
+}
+
+.locallift-dashboard main header h2 {
+  color: var(--forest-dark);
+}
+
+/* Dashboard cards */
+
+.locallift-dashboard main .rounded-2xl.bg-white,
+.locallift-dashboard main .rounded-xl.bg-white {
+  background: var(--white);
+  border-color: var(--border);
+  box-shadow: 0 5px 18px rgba(54, 43, 29, 0.045);
+}
+
+/* Dashboard buttons */
+
+.locallift-dashboard main button.bg-green-800,
+.locallift-dashboard main a.bg-green-800 {
+  background: var(--forest);
+  color: white;
+}
+
+.locallift-dashboard main button.bg-green-800:hover,
+.locallift-dashboard main a.bg-green-800:hover {
+  background: var(--forest-dark);
+}
+
+/* Dashboard forms */
+
+.locallift-dashboard input,
+.locallift-dashboard select,
+.locallift-dashboard textarea {
+  background-color: var(--white);
+  border-color: #ded6c9;
+  color: var(--foreground);
+  border-radius: 11px;
+}
+
+/* Dashboard modal */
+
+.locallift-dashboard .fixed.inset-0 form {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9c1b4;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--copper);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+  .locallift-dashboard {
+    flex-direction: column;
+  }
+
+  .locallift-dashboard main {
+    padding: 20px 15px;
+  }
+}
+/* LocalLift button text visibility fix */
+button {
+  color: inherit;
+}
+
+button.bg-green-800,
+button.bg-green-900,
+button.bg-\[\#173d32\],
+button.bg-\[\#102d25\] {
+  color: #fff !important;
+}
+
+/* Hover states */
+button.bg-green-800:hover,
+button.bg-green-900:hover {
+  color: #fff !important;
+}
+/* FORCE readable text on dark LocalLift buttons */
+.locallift-dashboard button[class*="bg-green"],
+.locallift-dashboard button[class*="bg-[#173d32"],
+.locallift-dashboard button[class*="bg-[#102d25"],
+.locallift-dashboard a[class*="bg-green"],
+.locallift-dashboard a[class*="bg-[#173d32"],
+.locallift-dashboard a[class*="bg-[#102d25"] {
+  color: #ffffff !important;
+}
+
+/* Make dark green buttons readable everywhere */
+button.bg-green-800,
+button.bg-green-900,
+button.bg-green-700,
+a.bg-green-800,
+a.bg-green-900,
+a.bg-green-700 {
+  color: #ffffff !important;
 }
